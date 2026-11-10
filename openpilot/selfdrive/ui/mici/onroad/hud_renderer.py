@@ -117,6 +117,7 @@ class HudRenderer(Widget):
     self._status = StatusFade(0.1)
     self._wheel_critical_filter = FirstOrderFilter(0, 0.1, 1 / gui_app.target_fps)
     self._wheel_angle_filter = FirstOrderFilter(0, 0.1, 1 / gui_app.target_fps)
+    self.wheel_tint: rl.Color | None = None  # optional RGB tint for the non-critical wheel
 
     self._set_speed_alpha_filter = FirstOrderFilter(0.0, 0.1, 1 / gui_app.target_fps)
     self._set_speed_alpha = 0.0
@@ -217,6 +218,9 @@ class HudRenderer(Widget):
     engaged = self._status.weight(UIStatus.ENGAGED) + self._status.weight(UIStatus.LAT_ONLY)
     critical = self._wheel_critical_filter.update(self._show_wheel_critical) * engaged
     status_color = self._status.color({UIStatus.ENGAGED: WHEEL_GREEN, UIStatus.OVERRIDE: WHEEL_WHITE, UIStatus.DISENGAGED: WHEEL_WHITE})
+    if self.wheel_tint is not None:
+      # mode tint replaces the status color, the critical warning still fades to orange over it
+      status_color = rl.Color(self.wheel_tint.r, self.wheel_tint.g, self.wheel_tint.b, status_color.a)
     wheel_color = lerp_color(status_color, WHEEL_ORANGE, critical)
     wheel_txt = self._txt_wheel
 
