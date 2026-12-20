@@ -1,3 +1,10 @@
+> [!WARNING]
+> **`rx-20.8` is an untested personal test branch.** It ports xnor-tech's Rivian angle control
+> ([`rx-dev-src`](https://github.com/xnor-tech/openpilot/tree/rx-dev-src)) onto sunnypilot for AGNOS 20.8.
+> It changes steering and panda safety code and has not been driven yet. It needs xnor-tech's dev kit
+> (angle upgrade) to leave dashcam mode. It is not affiliated with or supported by sunnypilot or xnor-tech.
+> Please don't install it unless you know what that means.
+
 ![](https://user-images.githubusercontent.com/47793918/233812617-beab2e71-57b9-479e-8bff-c3931347ca40.png)
 
 ## 🌞 What is sunnypilot?
